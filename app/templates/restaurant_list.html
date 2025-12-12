@@ -1,0 +1,21 @@
+{% include 'navbar.html' %}
+
+<div class="container mt-4">
+  <h2 class="fw-bold mb-3">Restaurants</h2>
+  <div class="row">
+
+    {% for r in restaurants %}
+      <div class="col-md-4 mb-4">
+        <div class="card shadow">
+          <img src="{{ r.image.url }}" class="card-img-top" height="200">
+          <div class="card-body">
+            <h5 class="card-title">{{ r.name }}</h5>
+            <p class="text-muted">{{ r.address }}</p>
+            <a href="/menu/{{ r.id }}/" class="btn btn-danger w-100">View Menu</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
